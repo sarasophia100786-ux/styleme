@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLEME ♡ Your Personal Stylist</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff7fa;
+  color: #604454;
+}
+
+header {
+  background: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f5dce7;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #d66e98;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: #765366;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(135deg, #fbd5e4, #fff8fb);
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin: 15px 0;
+}
+
+.hero p {
+  margin-bottom: 20px;
+}
+
+button {
+  background: #d8759b;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #bd6085;
+}
+
+section {
+  max-width: 1000px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  color: #ca6c91;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #f3dce6;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #e9cbd9;
+  border-radius: 10px;
+  margin: 8px 5px;
+  max-width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.item {
+  background: #fff0f5;
+  border-radius: 15px;
+  padding: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.item button {
+  margin-top: 10px;
+}
+
+.outfit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.outfit div {
+  flex: 1;
+  min-width: 100px;
+  background: #fff0f5;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.outfit img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #a17c8d;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">STYLEME ♡</div>
+  <nav>
+    <a href="#closet">My Closet</a>
+    <a href="#outfits">Outfits</a>
+    <a href="#favorites">Favorites</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <p>♡ YOUR PERSONAL FASHION SPACE ♡</p>
+  <h1>Discover Your Style.</h1>
+  <p>Your closet. Your style. Endless outfit ideas.</p>
+  <a href="#closet"><button>Explore My Closet ♡</button></a>
+</div>
+
+<section id="closet">
+  <h2>♡ My Closet</h2>
+
+  <div class="card">
+    <p>Upload pictures of clothes you already own!</p>
+    <input type="file" id="photo" accept="image/*">
+
+    <select id="category">
+      <option value="Tops">Tops</option>
+      <option value="Bottoms">Bottoms</option>
+      <option value="Shoes">Shoes</option>
+      <option value="Jackets">Jackets</option>
+      <option value="Accessories">Accessories</option>
+    </select>
+
+    <button onclick="addItem()">+ Add Clothing</button>
+  </div>
+
+  <div class="grid" id="closetGrid"></div>
+</section>
+
+<section id="outfits">
+  <h2>♡ Outfit Generator</h2>
+
+  <div class="card">
+    <p>What style are you feeling today?</p>
+
+    <select id="style">
+      <option>Casual</option>
+      <option>Sporty</option>
+      <option>Elegant</option>
+      <option>Streetwear</option>
+      <option>Trendy</option>
+    </select>
+
+    <button onclick="generate()">Create My Outfit ♡</button>
+
+    <div id="result"></div>
+  </div>
+</section>
+
+<section id="favorites">
+  <h2>♡ My Favorite Outfits</h2>
+  <div class="card" id="favoriteList">
+    Your favorite outfits will appear here!
+  </div>
+</section>
+
+<footer>
+  STYLEME ♡ Find your style. Express yourself.
+</footer>
+
+<script>
+let clothes = [];
+let favorites = [];
+let currentOutfit = [];
+
+function addItem() {
+  const file = document.getElementById("photo").files[0];
+  const category = document.getElementById("category").value;
+
+  if (!file) {
+    alert("Please choose a clothing picture!");
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please choose an image under 5 MB.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    clothes.push({
+      id: Date.now(),
+      category: category,
+      image: reader.result,
+      name: file.name
+    });
+
+    renderCloset();
+    document.getElementById("photo").value = "";
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function renderCloset() {
+  const grid = document.getElementById("closetGrid");
+
+  grid.innerHTML = clothes.map(item => `
+    <div class="item">
+      <img src="${item.image}" alt="Clothing item">
+      <h3>${item.category}</h3>
+      <p>${item.name}</p>
+      <button onclick="removeItem(${item.id})">Remove</button>
+    </div>
+  `).join("");
+}
+
+function removeItem(id) {
+  clothes = clothes.filter(item => item.id !== id);
+  renderCloset();
+}
+
+function generate() {
+  const tops = clothes.filter(x => x.category === "Tops");
+  const bottoms = clothes.filter(x => x.category === "Bottoms");
+  const shoes = clothes.filter(x => x.category === "Shoes");
+
+  if (!tops.length || !bottoms.length) {
+    document.getElementById("result").innerHTML =
+      "<p>Please upload at least one top and one bottom first! ♡</p>";
+    return;
+  }
+
+  function pick(items) {
+    return items[Math.floor(Math.random() * items.length)];
+  }
+
+  currentOutfit = [
+    pick(tops),
+    pick(bottoms)
+  ];
+
+  if (shoes.length) {
+    currentOutfit.push(pick(shoes));
+  }
+
+  const style = document.getElementById("style").value;
+
+  document.getElementById("result").innerHTML = `
+    <h3>Your ${style} Outfit ♡</h3>
+    <div class="outfit">
+      ${currentOutfit.map(item => `
+        <div>
+          <img src="${item.image}" alt="${item.category}">
+          <p>${item.category}</p>
+        </div>
+      `).join("")}
+    </div>
+    <button onclick="saveFavorite()">♡ Save Outfit</button>
+  `;
+}
+
+function saveFavorite() {
+  if (!currentOutfit.length) return;
+
+  favorites.push([...currentOutfit]);
+
+  document.getElementById("favoriteList").innerHTML =
+    favorites.map((outfit, index) => `
+      <div class="card">
+        <h3>Favorite Outfit ${index + 1} ♡</h3>
+        <div class="outfit">
+          ${outfit.map(item => `
+            <div>
+              <img src="${item.image}" alt="${item.category}">
+              <p>${item.category}</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+}
+</script>
+
+</body>
+</html>
