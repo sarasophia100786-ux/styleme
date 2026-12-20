@@ -559,6 +559,126 @@ renderClothes();
   </div>
 </section>
 
+<style>
+.fashion-card {
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  border: 2px solid transparent;
+}
+
+.fashion-card:hover {
+  transform: translateY(-5px);
+  border-color: #efbfd2;
+  box-shadow: 0 5px 15px #e9bfd055;
+}
+
+#styleDetails {
+  display: none;
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 650px;
+  text-align: center;
+  color: #a96e88;
+}
+
+#styleDetails .bigIcons {
+  font-size: 42px;
+}
+</style>
+
+<div id="styleDetails">
+  <div class="bigIcons" id="styleIcons"></div>
+  <h2 id="styleTitle"></h2>
+  <p id="styleDescription"></p>
+  <h3>♡ Clothing inspiration ♡</h3>
+  <p id="styleClothes"></p>
+  <button onclick="closeStyle()">Close ♡</button>
+</div>
+
+<script>
+const fashionStyles = {
+  "Coquette": {
+    icons: "🎀 👚 🩰",
+    description: "A sweet and feminine aesthetic with bows and soft pink details.",
+    clothes: "Pink cardigans • Pleated skirts • Ballet flats • Ribbon accessories"
+  },
+  "Clean Girl": {
+    icons: "🤍 👜 👖",
+    description: "Simple, minimal and timeless outfit inspiration.",
+    clothes: "Basic tops • Straight-leg jeans • Neutral sweaters • Simple bags"
+  },
+  "Y2K": {
+    icons: "💗 👛 👟",
+    description: "Fun fashion inspired by the early 2000s.",
+    clothes: "Baby tees • Flared jeans • Colorful bags • Platform shoes"
+  },
+  "Streetwear": {
+    icons: "🩶 👕 👖",
+    description: "Relaxed and casual outfit inspiration.",
+    clothes: "Oversized hoodies • Baggy jeans • Sneakers • Caps"
+  },
+  "Preppy": {
+    icons: "🎓 🧥 👞",
+    description: "Classic and polished clothing combinations.",
+    clothes: "Cardigans • Pleated skirts • Button-up shirts • Loafers"
+  },
+  "Vintage": {
+    icons: "🌷 🧶 👗",
+    description: "Timeless pieces with a nostalgic feel.",
+    clothes: "Knit sweaters • Vintage-style dresses • Mary Janes • Floral skirts"
+  },
+  "Sporty": {
+    icons: "☁️ 👟 🧢",
+    description: "Comfortable and sporty everyday clothing.",
+    clothes: "Sweatshirts • Joggers • Sneakers • Athletic jackets"
+  },
+  "Winter Fashion": {
+    icons: "❄️ 🧣 🧤",
+    description: "Cute and cozy winter outfit inspiration.",
+    clothes: "Chunky sweaters • Scarves • Boots • Cozy coats"
+  }
+};
+
+document.querySelectorAll(".fashion-card").forEach(card => {
+  card.setAttribute("role", "button");
+  card.setAttribute("tabindex", "0");
+
+  function openCard() {
+    const heading = card.querySelector("h3");
+    if (!heading) return;
+
+    const style = fashionStyles[heading.textContent.trim()];
+    if (!style) return;
+
+    document.getElementById("styleIcons").textContent = style.icons;
+    document.getElementById("styleTitle").textContent = heading.textContent;
+    document.getElementById("styleDescription").textContent = style.description;
+    document.getElementById("styleClothes").textContent = style.clothes;
+
+    document.getElementById("styleDetails").style.display = "block";
+    document.getElementById("styleDetails").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+
+  card.addEventListener("click", openCard);
+
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openCard();
+    }
+  });
+});
+
+function closeStyle() {
+  document.getElementById("styleDetails").style.display = "none";
+}
+</script>
+
 </body>
 </html>
 
